@@ -1,0 +1,44 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "dorm-bed",
+  "title": "Dorm bed",
+  "description": "An adjustable university dorm bed for Blender, with oak ends and a steel spring deck, as a single, raised, bunk or loft bed.",
+  "version": "1.0.0",
+  "type": "assembly",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/dorm-bed",
+  "tags": [
+    "2000s",
+    "bed",
+    "bedroom",
+    "bunk-bed",
+    "college",
+    "dorm",
+    "furniture",
+    "loft-bed",
+    "modern",
+    "oak",
+    "steel"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/powder-coat": "1.0.0",
+      "StoryUniverseStudio/wood-oak-varnished": "1.0.0"
+    },
+    "build": {
+      "StoryUniverseStudio/coil-spring": "1.0.0",
+      "StoryUniverseStudio/metal-bar": "1.0.2",
+      "StoryUniverseStudio/metal-bolt": "1.0.0",
+      "StoryUniverseStudio/metal-fastener": "1.0.3",
+      "StoryUniverseStudio/metal-sheet": "1.2.2",
+      "StoryUniverseStudio/powder-coat": "1.0.0",
+      "StoryUniverseStudio/wood-oak-varnished": "1.0.0",
+      "StoryUniverseStudio/wooden-board": "1.4.0"
+    }
+  }
+}
