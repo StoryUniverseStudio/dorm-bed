@@ -1,34 +1,26 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
   "schema": 1,
   "name": "dorm-bed",
   "title": "Dorm bed",
   "description": "An adjustable university dorm bed for Blender, with oak ends and a steel spring deck, as a single, raised, bunk or loft bed.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/dorm-bed",
-  "tags": [
-    "2000s",
-    "bed",
-    "bedroom",
-    "bunk-bed",
-    "college",
-    "dorm",
-    "furniture",
-    "loft-bed",
-    "modern",
-    "oak",
-    "steel"
-  ],
+  "tags": ["2000s", "bed", "bedroom", "bunk-bed", "college", "dorm", "furniture", "loft-bed", "modern", "oak", "steel"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
+  "blender": {"tested": "5.3"},
   "dependencies": {
     "open": {
-      "StoryUniverseStudio/powder-coat": "1.0.0",
-      "StoryUniverseStudio/wood-oak-varnished": "1.0.0"
+      "StoryUniverseStudio/coil-spring": "1.0.0",
+      "StoryUniverseStudio/metal-bar": "1.0.2",
+      "StoryUniverseStudio/metal-bolt": "1.0.0",
+      "StoryUniverseStudio/metal-fastener": "1.0.3",
+      "StoryUniverseStudio/metal-sheet": "1.2.2",
+      "StoryUniverseStudio/powder-coat": "1.1.0",
+      "StoryUniverseStudio/wood-oak-varnished": "1.0.0",
+      "StoryUniverseStudio/wooden-board": "1.4.0"
     },
     "build": {
       "StoryUniverseStudio/coil-spring": "1.0.0",
@@ -36,9 +28,124 @@
       "StoryUniverseStudio/metal-bolt": "1.0.0",
       "StoryUniverseStudio/metal-fastener": "1.0.3",
       "StoryUniverseStudio/metal-sheet": "1.2.2",
-      "StoryUniverseStudio/powder-coat": "1.0.0",
+      "StoryUniverseStudio/powder-coat": "1.1.0",
       "StoryUniverseStudio/wood-oak-varnished": "1.0.0",
       "StoryUniverseStudio/wooden-board": "1.4.0"
     }
+  },
+  "interface": {
+    "offers": [
+      {
+        "name": "Dorm bed",
+        "kind": "collection",
+        "file": "Dorm bed.blend",
+        "settings": [
+          {
+            "name": "Mattress length",
+            "type": "number",
+            "unit": "m",
+            "default": 2.032,
+            "min": 1.8,
+            "max": 2.2,
+            "description": "80 inches is a twin XL"
+          },
+          {"name": "Mattress width", "type": "number", "unit": "m", "default": 0.914, "min": 0.75, "max": 1.55},
+          {
+            "name": "End height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.914,
+            "min": 0.6,
+            "max": 1.7,
+            "description": "Of one end. Bunk and loft beds stack two"
+          },
+          {
+            "name": "Deck step",
+            "type": "integer",
+            "default": 4,
+            "min": 0,
+            "max": 20,
+            "description": "Which pair of holes holds the deck. Each step is 3 inches"
+          },
+          {
+            "name": "Layout",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 2,
+            "description": "0 is a single bed, 1 a bunk bed and 2 a loft bed"
+          },
+          {
+            "name": "Upper deck step",
+            "type": "integer",
+            "default": 7,
+            "min": 0,
+            "max": 20,
+            "description": "The same, for the deck of a bunk or loft bed"
+          },
+          {"name": "Rungs", "type": "integer", "default": 5, "min": 2, "max": 8, "description": "In each end"},
+          {"name": "Post width", "type": "number", "unit": "m", "default": 0.06, "min": 0.045, "max": 0.09},
+          {"name": "Guard rail", "type": "integer", "default": 0, "min": 0, "max": 1, "description": "On the highest deck"},
+          {
+            "name": "Sag",
+            "type": "number",
+            "unit": "m",
+            "default": 0.006,
+            "min": 0.0,
+            "max": 0.03,
+            "description": "How far the middle of the springs has dropped"
+          },
+          {
+            "name": "Wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.35,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Knocks and rubbed edges"
+          },
+          {"name": "Wood colour", "type": "integer", "default": 0, "min": 0, "max": 2, "description": "0 light, 1 honey, 2 brown"},
+          {
+            "name": "Steel colour",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 4,
+            "description": "0 black, 1 grey, 2 beige, 3 brown, 4 white"
+          },
+          {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
+        ]
+      }
+    ],
+    "ready_made": [
+      {"file": "Dorm bed - Hero.blend", "level": "Hero", "items": [{"name": "Dorm bed", "size": [2.1542, 0.9652, 0.9141]}]},
+      {"file": "Dorm bed - Standard.blend", "level": "Standard", "items": [{"name": "Dorm bed", "size": [2.1542, 0.9652, 0.9141]}]},
+      {"file": "Dorm bunk bed - Hero.blend", "level": "Hero", "items": [{"name": "Dorm bunk bed", "size": [2.1542, 0.974, 1.8231]}]},
+      {"file": "Dorm loft bed - Hero.blend", "level": "Hero", "items": [{"name": "Dorm loft bed", "size": [2.1542, 0.974, 1.971]}]},
+      {"file": "Dorm bed - Background.blend", "level": "Background", "items": [{"name": "Dorm bed", "size": [2.154, 0.965, 0.914]}]},
+      {"file": "Dorm bed raised - Hero.blend", "level": "Hero", "items": [{"name": "Dorm bed raised", "size": [2.1542, 0.974, 1.2094]}]},
+      {"file": "Dorm bunk bed - Standard.blend", "level": "Standard", "items": [{"name": "Dorm bunk bed", "size": [2.1542, 0.974, 1.8231]}]},
+      {"file": "Dorm loft bed - Standard.blend", "level": "Standard", "items": [{"name": "Dorm loft bed", "size": [2.1542, 0.974, 1.9706]}]},
+      {
+        "file": "Dorm bed raised - Standard.blend",
+        "level": "Standard",
+        "items": [{"name": "Dorm bed raised", "size": [2.1542, 0.974, 1.209]}]
+      },
+      {
+        "file": "Dorm bunk bed - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Dorm bunk bed", "size": [2.154, 0.9739, 1.823]}]
+      },
+      {
+        "file": "Dorm loft bed - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Dorm loft bed", "size": [2.154, 0.9739, 1.9706]}]
+      },
+      {
+        "file": "Dorm bed raised - Background.blend",
+        "level": "Background",
+        "items": [{"name": "Dorm bed raised", "size": [2.154, 0.9739, 1.209]}]
+      }
+    ]
   }
 }
