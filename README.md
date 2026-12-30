@@ -48,15 +48,15 @@ Open `Dorm bed.blend`, select the **Dorm bed** empty and change its custom prope
 | Mattress length, Mattress width | The mattress it should fit | 1.80 to 2.20 m, 0.75 to 1.55 m |
 | End height | Of one end. Bunk and loft beds stack two | 0.60 to 1.70 m |
 | Deck step | Which holes hold the deck. Each step is 3 inches | 0 to 20, up to the last hole |
-| Layout | 0 is a single bed, 1 a bunk bed and 2 a loft bed | 0 to 2 |
+| Layout | What kind of bed it is | 0 single bed, 1 bunk bed, 2 loft bed |
 | Upper deck step | The same as Deck step, for a bunk or loft bed | 0 to 20, up to the last hole |
 | Rungs | In each end | 2 to 8 |
 | Post width | Front to back | 45 to 90 mm |
-| Guard rail | 1 adds a rail to the highest deck | 0 or 1 |
+| Guard rail | A rail on the highest deck | 0 off, 1 on |
 | Sag | How far the springs have dropped | 0 to 30 mm |
 | Wear | Knocks and rubbed edges | 0 to 1 |
-| Wood colour | Light, honey or brown | 0 to 2 |
-| Steel colour | Black, grey, beige, brown or white | 0 to 4 |
+| Wood colour | The stain on the oak | 0 light, 1 honey, 2 brown |
+| Steel colour | The paint on the steel | 0 black, 1 grey, 2 beige, 3 brown, 4 white |
 
 - **There's no ladder.**
 - **The woven springs are one object.** Everything else is separate.
@@ -126,6 +126,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.1.0:** the recipe says where each part comes from. The tooltip of a setting with a fixed set of choices now lists them. It looks and works the same as before
 - **2.0.0:** now built from a recipe, `Dorm bed.json`, instead of its own scripts. The ready-made files are no longer stored here, because the recipe can build them. The adjustable bed looks and works the same. The old files and scripts are in version 1.1.0
 - **1.1.0:** links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
 - **1.0.0:** first version

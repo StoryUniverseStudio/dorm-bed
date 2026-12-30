@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.4.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.6.0/asset.schema.json",
   "schema": 1,
   "name": "dorm-bed",
   "title": "Dorm bed",
   "description": "An adjustable university dorm bed for Blender, with oak ends and a steel spring deck, as a single, raised, bunk or loft bed.",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/dorm-bed",
@@ -25,7 +25,7 @@
       "StoryUniverseStudio/wooden-board": "1.4.0"
     },
     "build": {
-      "StoryUniverseStudio/asset-format": "1.4.0",
+      "StoryUniverseStudio/asset-format": "1.6.1",
       "StoryUniverseStudio/hole-row": "1.0.0",
       "StoryUniverseStudio/metal-bar": "1.0.2",
       "StoryUniverseStudio/metal-bolt": "1.0.0",
@@ -79,7 +79,8 @@
             "default": 0,
             "min": 0,
             "max": 2,
-            "description": "0 is a single bed, 1 a bunk bed and 2 a loft bed"
+            "choices": ["Single bed", "Bunk bed", "Loft bed"],
+            "description": "0 Single bed, 1 Bunk bed, 2 Loft bed"
           },
           {
             "name": "Upper deck step",
@@ -91,7 +92,15 @@
           },
           {"name": "Rungs", "type": "integer", "default": 5, "min": 2, "max": 8, "description": "In each end"},
           {"name": "Post width", "type": "number", "unit": "m", "default": 0.06, "min": 0.045, "max": 0.09},
-          {"name": "Guard rail", "type": "integer", "default": 0, "min": 0, "max": 1, "description": "On the highest deck"},
+          {
+            "name": "Guard rail",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 1,
+            "choices": ["Off", "On"],
+            "description": "On the highest deck. 0 off, 1 on"
+          },
           {
             "name": "Sag",
             "type": "number",
@@ -110,14 +119,23 @@
             "max": 1.0,
             "description": "Knocks and rubbed edges"
           },
-          {"name": "Wood colour", "type": "integer", "default": 0, "min": 0, "max": 2, "description": "0 light, 1 honey, 2 brown"},
+          {
+            "name": "Wood colour",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 2,
+            "choices": ["Light", "Honey", "Brown"],
+            "description": "0 Light, 1 Honey, 2 Brown"
+          },
           {
             "name": "Steel colour",
             "type": "integer",
             "default": 0,
             "min": 0,
             "max": 4,
-            "description": "0 black, 1 grey, 2 beige, 3 brown, 4 white"
+            "choices": ["Black", "Grey", "Beige", "Brown", "White"],
+            "description": "0 Black, 1 Grey, 2 Beige, 3 Brown, 4 White"
           },
           {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
         ]
