@@ -7,7 +7,7 @@ An adjustable university dorm bed for Blender, with oak ends and a steel spring 
 - **Four layouts:** single, raised, bunk and loft
 - **Adjustable:** the deck moves up and down in 3-inch steps, like a real one, and the bolts and holes follow
 - **Every piece is separate:** posts, rungs, rails, bolts, plates and guard rail
-- **Three detail levels:** for 4K close-ups, normal shots and backgrounds
+- **Three detail levels:** for 4K close-ups, normal shots and backgrounds, built when you need them
 - **CC0:** free for anything, with no credit needed
 
 ## Quick start
@@ -20,16 +20,9 @@ git clone https://github.com/StoryUniverseStudio/dorm-bed
 python3 asset-format/asset_tool.py fetch dorm-bed
 ```
 
-Then append the collection with the bed's name from the file you need. Each bed has Hero, Standard and Background files, such as `Dorm loft bed - Standard.blend`.
+Then link or append the **Dorm bed** collection from `Dorm bed.blend`. It has no scripts inside.
 
-| Bed | Height | Faces: Hero, Standard, Background |
-|---|---|---|
-| Dorm bed | 91 cm | 1,449,000, 423,000, 32,000 |
-| Dorm bed raised | 91 cm, plus a guard rail | 1,640,000, 432,000, 33,000 |
-| Dorm bunk bed | 183 cm | 3,081,000, 855,000, 65,000 |
-| Dorm loft bed | 183 cm | 2,276,000, 522,000, 35,000 |
-
-They're 215 cm long and 97 cm wide, for an 80 × 36 inch mattress. Move or turn one with its **Dorm bed** empty, which is at floor level. Made and tested in Blender 5.3. Older versions haven't been tested.
+It's 215 cm long and 97 cm wide, for an 80 × 36 inch mattress. Move or turn it with the **Dorm bed** empty, which is at floor level. Made and tested in Blender 5.3. Older versions haven't been tested.
 
 ![Single, raised, bunk and loft layouts](images/layouts.jpg)
 
@@ -82,21 +75,35 @@ It's a common type of American university bed. The main sizes, the 3-inch steps 
 |---|---|
 | Posts and rungs | [Wooden board](https://github.com/StoryUniverseStudio/wooden-board) and [Varnished oak](https://github.com/StoryUniverseStudio/wood-oak-varnished) |
 | Bolts | [Metal bolt](https://github.com/StoryUniverseStudio/metal-bolt) |
-| Springs | [Coil spring](https://github.com/StoryUniverseStudio/coil-spring) |
+| Springs and woven wires | [Spring fabric](https://github.com/StoryUniverseStudio/spring-fabric), which uses [Coil spring](https://github.com/StoryUniverseStudio/coil-spring) and Metal bar |
+| Rails | [Steel angle](https://github.com/StoryUniverseStudio/steel-angle) |
+| Bolt holes | [Hole row](https://github.com/StoryUniverseStudio/hole-row) |
 | Tubes, guard rail and stacking pins | [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) |
 | Plates and corner braces | [Metal sheet](https://github.com/StoryUniverseStudio/metal-sheet) |
 | Feet | [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) |
 | Coating on the steel, and the plastic feet | [Powder coat](https://github.com/StoryUniverseStudio/powder-coat) |
 
-The angle-steel rails and woven wires are made here.
-
 ## Rebuilding it
 
-`python3 asset-format/asset_tool.py fetch dorm-bed --build` gets everything needed. Then, from this folder, run:
+You only need this if you change the design. The bed is described in one file, `Dorm bed.json`, which lists its settings, its parts and where each piece goes. There are no scripts here. The shared compiler in [asset-format](https://github.com/StoryUniverseStudio/asset-format) builds the Blender files from it:
 
 ```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
+python3 asset-format/asset_tool.py fetch dorm-bed --build
+blender -b --factory-startup --python-exit-code 1 -P asset-format/compile.py -- "dorm-bed/Dorm bed.json" --make adjustable
 ```
+
+## Ready-made versions
+
+These are plain meshes that can't be adjusted, for finished scenes. They aren't stored here. Build one with `--make`, such as `--make "Dorm bed raised:Standard"`, or leave out `--make` to build everything.
+
+| Bed | Height | Faces: Hero, Standard, Background |
+|---|---|---|
+| Dorm bed | 91 cm | 1,449,000, 423,000, 32,000 |
+| Dorm bed raised | 91 cm, plus a guard rail | 1,640,000, 432,000, 33,000 |
+| Dorm bunk bed | 183 cm | 3,081,000, 855,000, 65,000 |
+| Dorm loft bed | 183 cm | 2,276,000, 522,000, 35,000 |
+
+How recipes work is explained in [RECIPES.md](https://github.com/StoryUniverseStudio/asset-format/blob/v1.4.0/RECIPES.md).
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -110,7 +117,7 @@ The mattress in the picture is [Mattress](https://github.com/StoryUniverseStudio
 
 This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https://www.anthropic.com/) (model ID `claude-opus-5-6`) in [Claude Code](https://claude.com/claude-code).
 
-- **What the AI did:** wrote the Blender Python scripts that generate the models and materials, rendered the previews and wrote this readme.
+- **What the AI did:** wrote the recipe, the parts and the program that builds it, rendered the previews and wrote this readme.
 - **What a person did:** directed the work, set the quality target and reviewed the results.
 
 ## Licence
@@ -119,5 +126,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.0.0:** now built from a recipe, `Dorm bed.json`, instead of its own scripts. The ready-made files are no longer stored here, because the recipe can build them. The adjustable bed looks and works the same. The old files and scripts are in version 1.1.0
 - **1.1.0:** links to its parts instead of holding copies, so it needs their folders beside it too. Settings can now be changed where it is linked into another file. New **Shown** setting, which hides everything. It looks the same as before
 - **1.0.0:** first version

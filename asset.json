@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.4.0/asset.schema.json",
   "schema": 1,
   "name": "dorm-bed",
   "title": "Dorm bed",
   "description": "An adjustable university dorm bed for Blender, with oak ends and a steel spring deck, as a single, raised, bunk or loft bed.",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/dorm-bed",
@@ -13,26 +13,32 @@
   "blender": {"tested": "5.3"},
   "dependencies": {
     "open": {
-      "StoryUniverseStudio/coil-spring": "1.0.0",
+      "StoryUniverseStudio/hole-row": "1.0.0",
       "StoryUniverseStudio/metal-bar": "1.0.2",
       "StoryUniverseStudio/metal-bolt": "1.0.0",
       "StoryUniverseStudio/metal-fastener": "1.0.3",
       "StoryUniverseStudio/metal-sheet": "1.2.2",
       "StoryUniverseStudio/powder-coat": "1.1.0",
+      "StoryUniverseStudio/spring-fabric": "1.0.0",
+      "StoryUniverseStudio/steel-angle": "1.0.0",
       "StoryUniverseStudio/wood-oak-varnished": "1.0.0",
       "StoryUniverseStudio/wooden-board": "1.4.0"
     },
     "build": {
-      "StoryUniverseStudio/coil-spring": "1.0.0",
+      "StoryUniverseStudio/asset-format": "1.4.0",
+      "StoryUniverseStudio/hole-row": "1.0.0",
       "StoryUniverseStudio/metal-bar": "1.0.2",
       "StoryUniverseStudio/metal-bolt": "1.0.0",
       "StoryUniverseStudio/metal-fastener": "1.0.3",
       "StoryUniverseStudio/metal-sheet": "1.2.2",
       "StoryUniverseStudio/powder-coat": "1.1.0",
+      "StoryUniverseStudio/spring-fabric": "1.0.0",
+      "StoryUniverseStudio/steel-angle": "1.0.0",
       "StoryUniverseStudio/wood-oak-varnished": "1.0.0",
       "StoryUniverseStudio/wooden-board": "1.4.0"
     }
   },
+  "recipes": ["Dorm bed.json"],
   "interface": {
     "offers": [
       {
@@ -115,36 +121,6 @@
           },
           {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
         ]
-      }
-    ],
-    "ready_made": [
-      {"file": "Dorm bed - Hero.blend", "level": "Hero", "items": [{"name": "Dorm bed", "size": [2.1542, 0.9652, 0.9141]}]},
-      {"file": "Dorm bed - Standard.blend", "level": "Standard", "items": [{"name": "Dorm bed", "size": [2.1542, 0.9652, 0.9141]}]},
-      {"file": "Dorm bunk bed - Hero.blend", "level": "Hero", "items": [{"name": "Dorm bunk bed", "size": [2.1542, 0.974, 1.8231]}]},
-      {"file": "Dorm loft bed - Hero.blend", "level": "Hero", "items": [{"name": "Dorm loft bed", "size": [2.1542, 0.974, 1.971]}]},
-      {"file": "Dorm bed - Background.blend", "level": "Background", "items": [{"name": "Dorm bed", "size": [2.154, 0.965, 0.914]}]},
-      {"file": "Dorm bed raised - Hero.blend", "level": "Hero", "items": [{"name": "Dorm bed raised", "size": [2.1542, 0.974, 1.2094]}]},
-      {"file": "Dorm bunk bed - Standard.blend", "level": "Standard", "items": [{"name": "Dorm bunk bed", "size": [2.1542, 0.974, 1.8231]}]},
-      {"file": "Dorm loft bed - Standard.blend", "level": "Standard", "items": [{"name": "Dorm loft bed", "size": [2.1542, 0.974, 1.9706]}]},
-      {
-        "file": "Dorm bed raised - Standard.blend",
-        "level": "Standard",
-        "items": [{"name": "Dorm bed raised", "size": [2.1542, 0.974, 1.209]}]
-      },
-      {
-        "file": "Dorm bunk bed - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Dorm bunk bed", "size": [2.154, 0.9739, 1.823]}]
-      },
-      {
-        "file": "Dorm loft bed - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Dorm loft bed", "size": [2.154, 0.9739, 1.9706]}]
-      },
-      {
-        "file": "Dorm bed raised - Background.blend",
-        "level": "Background",
-        "items": [{"name": "Dorm bed raised", "size": [2.154, 0.9739, 1.209]}]
       }
     ]
   }
