@@ -126,6 +126,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **2.1.2:** the hidden shapes that cut its holes no longer show when you link it into a scene. It looks and works the same as before
 - **2.1.1:** its file list names the newest version of every part, and its recipe passes the new check on moving parts. It looks and works the same as before
 - **2.1.0:** the recipe says where each part comes from. The tooltip of a setting with a fixed set of choices now lists them. It looks and works the same as before
 - **2.0.0:** now built from a recipe, `Dorm bed.json`, instead of its own scripts. The ready-made files are no longer stored here, because the recipe can build them. The adjustable bed looks and works the same. The old files and scripts are in version 1.1.0
